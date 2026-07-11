@@ -8,37 +8,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#FAF6EE;
+    --bg:#F2F8FC;
     --surface:#FFFFFF;
-    --velvet:#FCF1DD;
-    --velvet-2:#F8E7C9;
-    --hairline:#E7DAC0;
-    --gold:#B8862B;
-    --gold-bright:#8C6222;
-    --gold-dim:#C9A227;
-    --ivory:#2B2118;
-    --muted:#8B7A63;
+    --velvet:#EAF5FC;
+    --velvet-2:#D8ECF8;
+    --hairline:#D7E6EF;
+    --gold:#2E7BB0;
+    --gold-bright:#1D5A82;
+    --gold-dim:#6FB2DC;
+    --ivory:#1B2733;
+    --muted:#66808F;
     --danger:#B23B2E;
     --radius:10px;
-    --shadow:0 2px 10px rgba(60,45,20,0.06);
+    --shadow:0 2px 10px rgba(30,60,90,0.06);
   }
 
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
     background:
-      radial-gradient(1200px 600px at 15% -10%, rgba(184,134,43,0.07), transparent 60%),
-      radial-gradient(900px 500px at 100% 0%, rgba(184,134,43,0.05), transparent 55%),
+      radial-gradient(1200px 600px at 15% -10%, rgba(46,123,176,0.07), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(46,123,176,0.05), transparent 55%),
       var(--bg);
     color:var(--ivory);
     font-family:'Work Sans', sans-serif;
     min-height:100vh;
-      
+    padding:32px 20px 80px;
   }
 
-  .wrap{
-    padding:80px 40px 80px 80px;
-  }
+  .wrap{max-width:1500px;margin:0 auto;}
 
   header{
     display:flex;
@@ -56,7 +54,7 @@
     background:var(--gold);
     transform:rotate(45deg);
     display:inline-block;
-    box-shadow:0 0 12px rgba(184,134,43,0.5);
+    box-shadow:0 0 12px rgba(46,123,176,0.5);
   }
   h1{
     font-family:'Cormorant Garamond', serif;
@@ -126,6 +124,7 @@
     color:var(--muted);
     margin-bottom:6px;
     letter-spacing:0.02em;
+    font-weight:bold;
   }
   .field{margin-bottom:14px;}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
@@ -136,7 +135,7 @@
 
   input, select{
     width:100%;
-    background:#FFFDF8;
+    background:#FBFEFF;
     border:1px solid var(--hairline);
     color:var(--ivory);
     padding:10px 12px;
@@ -149,10 +148,10 @@
   input:focus, select:focus{
     outline:none;
     border-color:var(--gold);
-    box-shadow:0 0 0 3px rgba(184,134,43,0.15);
+    box-shadow:0 0 0 3px rgba(46,123,176,0.15);
   }
   input:disabled{
-    background:#F1ECE0;
+    background:#EAF2F7;
     color:var(--muted);
     cursor:not-allowed;
     border-color:var(--hairline);
@@ -183,7 +182,7 @@
   .stone-table td{
     padding:8px;
     vertical-align:top;
-    border-bottom:1px solid rgba(184,134,43,0.15);
+    border-bottom:1px solid rgba(46,123,176,0.15);
   }
   .stone-table td.amount{
     font-family:'IBM Plex Mono', monospace;
@@ -236,7 +235,7 @@
     transition:all .15s;
     letter-spacing:0.02em;
   }
-  .add-row-btn:hover{border-style:solid;background:rgba(184,134,43,0.06);}
+  .add-row-btn:hover{border-style:solid;background:rgba(46,123,176,0.06);}
 
   .actions{display:flex;gap:12px;margin-top:22px;}
   .btn{
@@ -253,10 +252,10 @@
   .btn:active{transform:translateY(1px);}
   .btn-primary{
     background:linear-gradient(135deg, var(--gold-bright), var(--gold));
-    color:#FFF8EA;
-    box-shadow:0 4px 16px rgba(184,134,43,0.25);
+    color:#F5FBFF;
+    box-shadow:0 4px 16px rgba(46,123,176,0.25);
   }
-  .btn-primary:hover{box-shadow:0 6px 20px rgba(184,134,43,0.35);}
+  .btn-primary:hover{box-shadow:0 6px 20px rgba(46,123,176,0.35);}
   .btn-primary:disabled{
     background:var(--hairline);
     color:var(--muted);
@@ -288,7 +287,7 @@
     position:absolute;
     top:-40px;right:-40px;
     width:140px;height:140px;
-    background:radial-gradient(circle, rgba(184,134,43,0.16), transparent 70%);
+    background:radial-gradient(circle, rgba(46,123,176,0.16), transparent 70%);
   }
   .result-title{
     font-family:'Cormorant Garamond', serif;
@@ -341,7 +340,7 @@
     font-size:11px;
     text-transform:uppercase;
     letter-spacing:0.16em;
-    color:#ffffff;
+    color:#EAF6FF;
     margin-bottom:6px;
     position:relative;
   }
@@ -349,7 +348,7 @@
     font-family:'IBM Plex Mono', monospace;
     font-weight:600;
     font-size:26px;
-    color:#ffffff;
+    color:#FFFFFF;
     position:relative;
   }
 
@@ -395,7 +394,7 @@
   }
   .history-table td{
     padding:10px 8px;
-    border-bottom:1px solid rgba(184,134,43,0.15);
+    border-bottom:1px solid rgba(46,123,176,0.15);
     white-space:nowrap;
   }
   .history-table td.code{
@@ -409,7 +408,7 @@
     font-weight:600;
     color:var(--gold-bright);
   }
-  .history-table tbody tr:hover{background:rgba(184,134,43,0.05);}
+  .history-table tbody tr:hover{background:rgba(46,123,176,0.05);}
   .history-empty{
     text-align:center;
     padding:22px 0;
@@ -427,7 +426,7 @@
     cursor:pointer;
     transition:all .15s;
   }
-  .view-btn:hover{background:rgba(184,134,43,0.08);border-style:solid;}
+  .view-btn:hover{background:rgba(46,123,176,0.08);border-style:solid;}
 
   /* Detail modal */
   .modal-overlay{
@@ -500,7 +499,7 @@
     letter-spacing:0.06em;color:var(--muted);padding:0 6px 8px;font-weight:500;
   }
   .modal-stone-table td{
-    padding:7px 6px;border-bottom:1px solid rgba(184,134,43,0.15);
+    padding:7px 6px;border-bottom:1px solid rgba(46,123,176,0.15);
     font-family:'IBM Plex Mono', monospace;
   }
   .modal-final{
@@ -512,11 +511,11 @@
   }
   .modal-final .fl{
     font-size:10.5px;text-transform:uppercase;letter-spacing:0.14em;
-    color:#3a2c0c;margin-bottom:5px;
+    color:#EAF6FF;margin-bottom:5px;
   }
   .modal-final .fv{
     font-family:'IBM Plex Mono', monospace;font-weight:600;
-    font-size:22px;color:#1a1409;
+    font-size:22px;color:#FFFFFF;
   }
 
   .facet-divider{
@@ -551,7 +550,7 @@
         <div class="sub">Công cụ tính giá nội bộ — vàng, đá quý &amp; công thợ</div>
       </div>
     </div>
-    <span class="tag">Lưu tạm · mất khi F5</span>
+    <span class="tag">Ngọc Phú - TLX</span>
   </header>
 
   <div class="grid">
@@ -563,7 +562,7 @@
 
         <div class="field">
           <label for="nguoiYeuCau">Người yêu cầu báo giá</label>
-          <input type="text" id="nguoiYeuCau" placeholder="VD: Tini/ Long lớn,...">
+          <input type="text" id="nguoiYeuCau" placeholder="VD: Chị Lan / NV Minh">
         </div>
 
         <div class="row2">
