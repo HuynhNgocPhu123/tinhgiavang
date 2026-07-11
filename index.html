@@ -588,6 +588,27 @@
       <div class="panel">
         <h2><span class="n">01</span> Thông tin vàng</h2>
 
+        <div class="row2">
+          <div class="field">
+            <label for="loaiVang">Loại vàng</label>
+            <select id="loaiVang">
+              <option value="750">Vàng 750 (18K)</option>
+              <option value="585">Vàng 585 (14K)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="giaVangHienTaiLabel" for="giaVangHienTai">Giá vàng 750 (đ / chỉ)</label>
+            <input type="text" inputmode="numeric" id="giaVangHienTai" placeholder="VD: 11.100.000">
+            <div class="err-msg" id="err-giaVangHienTai"></div>
+          </div>
+        </div>
+
+        <div class="field" style="display:none;">
+          <input type="text" inputmode="numeric" id="giaVang750" value="11100000">
+          <input type="text" inputmode="numeric" id="giaVang585" value="8700000">
+          <div class="err-msg" id="err-giaVang750"></div>
+          <div class="err-msg" id="err-giaVang585"></div>
+        </div>
         <div class="field">
           <label for="nguoiYeuCau">Người yêu cầu báo giá</label>
           <input type="text" id="nguoiYeuCau" placeholder="VD: Chị Lan / NV Minh">
@@ -604,32 +625,12 @@
           </div>
         </div>
 
-        <div class="row2">
-          <div class="field">
-            <label for="loaiVang">Loại vàng</label>
-            <select id="loaiVang">
-              <option value="750">Vàng 750 (18K)</option>
-              <option value="585">Vàng 585 (14K)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="trongLuong">Trọng lượng (chỉ)</label>
-            <input type="number" id="trongLuong" placeholder="VD: 5.5" step="0.01" min="0">
-            <div class="err-msg" id="err-trongLuong"></div>
-          </div>
-        </div>
+        
 
-        <div class="row2">
-          <div class="field">
-            <label for="giaVang750">Giá vàng 750 (đ / chỉ)</label>
-            <input type="text" inputmode="numeric" id="giaVang750" placeholder="VD: 7.500.000" value="11100000">
-            <div class="err-msg" id="err-giaVang750"></div>
-          </div>
-          <div class="field">
-            <label for="giaVang585">Giá vàng 585 (đ / chỉ)</label>
-            <input type="text" inputmode="numeric" id="giaVang585" placeholder="VD: 5.800.000" value="8700000">
-            <div class="err-msg" id="err-giaVang585"></div>
-          </div>
+        <div class="field">
+          <label for="trongLuong">Trọng lượng (chỉ)</label>
+          <input type="number" id="trongLuong" placeholder="VD: 5.5" step="0.01" min="0">
+          <div class="err-msg" id="err-trongLuong"></div>
         </div>
       </div>
 
@@ -692,7 +693,7 @@
         <span class="val" id="rGia1">0 ₫</span>
       </div>
       <div class="result-line profit">
-        <span class="lbl">Tỷ lệ lợi nhuận</span>
+        <span class="lbl">Tỉ lệ</span>
         <span class="val" id="rTyLe">—</span>
       </div>
 
@@ -790,7 +791,7 @@
       <div class="st">Công &amp; lợi nhuận</div>
       <div class="modal-line"><span>Công thợ</span><span class="val" id="mdCongTho"></span></div>
       <div class="modal-line"><span>GIA1</span><span class="val" id="mdGia1"></span></div>
-      <div class="modal-line"><span>Tỷ lệ lợi nhuận</span><span class="val" id="mdTyLe"></span></div>
+      <div class="modal-line"><span>Tỉ lệ</span><span class="val" id="mdTyLe"></span></div>
     </div>
 
     <div class="modal-final">
@@ -894,20 +895,32 @@
       onInputDone();
     });
   }
-  ['giaVang750','giaVang585','congTho'].forEach(id => attachCurrencyFormatting(id, markCalcDirty));
+
+  function syncActiveGoldPriceToBackingField(){
+    const loai = document.getElementById('loaiVang').value;
+    const visible = document.getElementById('giaVangHienTai');
+    const backingId = (loai === '750') ? 'giaVang750' : 'giaVang585';
+    document.getElementById(backingId).value = visible.value;
+  }
+
+  attachCurrencyFormatting('giaVangHienTai', () => {
+    syncActiveGoldPriceToBackingField();
+    markCalcDirty();
+  });
+  attachCurrencyFormatting('congTho', markCalcDirty);
 
   // Khóa ô giá vàng không tương ứng với loại vàng đang chọn
   function syncGoldPriceFields(){
     const loai = document.getElementById('loaiVang').value;
-    const gv750 = document.getElementById('giaVang750');
-    const gv585 = document.getElementById('giaVang585');
+    const visible = document.getElementById('giaVangHienTai');
+    const label = document.getElementById('giaVangHienTaiLabel');
+    const backingId = (loai === '750') ? 'giaVang750' : 'giaVang585';
+    const backingValue = document.getElementById(backingId).value;
+    const digits = backingValue.replace(/\D/g, '');
 
-    gv750.disabled = (loai !== '750');
-    gv585.disabled = (loai !== '585');
-
-    // ô bị khóa thì không giữ lỗi hiển thị lại
-    if (gv750.disabled) showError('giaVang750','');
-    if (gv585.disabled) showError('giaVang585','');
+    label.textContent = (loai === '750') ? 'Giá vàng 750 (đ / chỉ)' : 'Giá vàng 585 (đ / chỉ)';
+    visible.value = digits === '' ? '' : groupThousands(parseInt(digits, 10));
+    showError('giaVangHienTai','');
   }
   document.getElementById('loaiVang').addEventListener('change', () => {
     syncGoldPriceFields();
@@ -1131,24 +1144,19 @@
   function validateAll(){
     let ok = true;
     const trongLuong = parseFloat(document.getElementById('trongLuong').value);
-    const giaVang750 = getRawNumber('giaVang750');
-    const giaVang585 = getRawNumber('giaVang585');
+    const giaVangHienTai = getRawNumber('giaVangHienTai');
     const congTho = getRawNumber('congTho');
-    const loai = document.getElementById('loaiVang').value;
 
     showError('trongLuong','');
-    showError('giaVang750','');
-    showError('giaVang585','');
+    showError('giaVangHienTai','');
     showError('congTho','');
 
     if (isNaN(trongLuong) || trongLuong <= 0){
       showError('trongLuong', 'Nhập trọng lượng lớn hơn 0'); ok = false;
     }
 
-    if (loai === '750'){
-      if (isNaN(giaVang750) || giaVang750 < 0){ showError('giaVang750','Nhập giá vàng hợp lệ'); ok = false; }
-    } else {
-      if (isNaN(giaVang585) || giaVang585 < 0){ showError('giaVang585','Nhập giá vàng hợp lệ'); ok = false; }
+    if (isNaN(giaVangHienTai) || giaVangHienTai < 0){
+      showError('giaVangHienTai','Nhập giá vàng hợp lệ'); ok = false;
     }
 
     if (isNaN(congTho) || congTho < 0){
@@ -1174,11 +1182,9 @@
 
     const loai = document.getElementById('loaiVang').value;
     const trongLuong = parseFloat(document.getElementById('trongLuong').value) || 0;
-    const giaVang750 = getRawNumber('giaVang750') || 0;
-    const giaVang585 = getRawNumber('giaVang585') || 0;
+    const donGiaVang = getRawNumber('giaVangHienTai') || 0;
     const congTho = getRawNumber('congTho') || 0;
 
-    const donGiaVang = (loai === '750') ? giaVang750 : giaVang585;
     const tienVang = donGiaVang * trongLuong;
 
     let tongTienDa = 0;
@@ -1242,15 +1248,15 @@
     document.getElementById('giaBaoKhoangDen').value = '';
     document.getElementById('loaiVang').value = '750';
     document.getElementById('trongLuong').value = '';
-    document.getElementById('giaVang750').value = '';
-    document.getElementById('giaVang585').value = '';
+    document.getElementById('giaVang750').value = '11100000';
+    document.getElementById('giaVang585').value = '8700000';
     document.getElementById('congTho').value = '0';
     syncGoldPriceFields();
     stoneRows = [];
     rowIdSeq = 1;
     renderStoneTable();
 
-    ['trongLuong','giaVang750','giaVang585','congTho'].forEach(id => showError(id, ''));
+    ['trongLuong','giaVangHienTai','congTho'].forEach(id => showError(id, ''));
 
     document.getElementById('rVang').textContent = '0 ₫';
     document.getElementById('rDa').textContent = '0 ₫';
