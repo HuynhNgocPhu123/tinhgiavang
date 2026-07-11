@@ -33,10 +33,11 @@
     color:var(--ivory);
     font-family:'Work Sans', sans-serif;
     min-height:100vh;
-    padding:32px 20px 80px;
+      
   }
+
   .wrap{
-    padding:40px 40px 80px;
+    padding:80px 40px 80px 80px;
   }
 
   header{
@@ -151,7 +152,7 @@
     box-shadow:0 0 0 3px rgba(184,134,43,0.15);
   }
   input:disabled{
-    background:#5e5e5e;
+    background:#F1ECE0;
     color:var(--muted);
     cursor:not-allowed;
     border-color:var(--hairline);
@@ -550,6 +551,7 @@
         <div class="sub">Công cụ tính giá nội bộ — vàng, đá quý &amp; công thợ</div>
       </div>
     </div>
+    <span class="tag">Lưu tạm · mất khi F5</span>
   </header>
 
   <div class="grid">
@@ -558,6 +560,11 @@
     <div>
       <div class="panel">
         <h2><span class="n">01</span> Thông tin vàng</h2>
+
+        <div class="field">
+          <label for="nguoiYeuCau">Người yêu cầu báo giá</label>
+          <input type="text" id="nguoiYeuCau" placeholder="VD: Tini/ Long lớn,...">
+        </div>
 
         <div class="row2">
           <div class="field">
@@ -643,7 +650,7 @@
         <span class="val" id="rCong">0 ₫</span>
       </div>
       <div class="result-line">
-        <span class="lbl">Giá chưa tính tỉ lệ</span>
+        <span class="lbl">GIA1</span>
         <span class="val" id="rGia1">0 ₫</span>
       </div>
       <div class="result-line profit">
@@ -672,12 +679,13 @@
           <tr>
             <th>Mã phiếu</th>
             <th>Giờ</th>
+            <th>Người yêu cầu</th>
             <th>Loại vàng</th>
             <th>Trọng lượng</th>
             <th>Tiền vàng</th>
             <th>Tiền đá</th>
             <th>Công thợ</th>
-            <th>Giá chưa tính tỉ lệ</th>
+            <th>GIA1</th>
             <th>Tỷ lệ</th>
             <th>Giá hoàn thành</th>
             <th></th>
@@ -700,6 +708,10 @@
     </div>
 
     <div class="modal-section">
+      <div class="modal-line"><span>Người yêu cầu</span><span class="val" id="mdNguoiYeuCau"></span></div>
+    </div>
+
+    <div class="modal-section">
       <div class="st">Vàng</div>
       <div class="modal-line"><span>Loại vàng</span><span class="val" id="mdLoaiVang"></span></div>
       <div class="modal-line"><span>Đơn giá / chỉ</span><span class="val" id="mdDonGiaVang"></span></div>
@@ -719,7 +731,7 @@
     <div class="modal-section">
       <div class="st">Công &amp; lợi nhuận</div>
       <div class="modal-line"><span>Công thợ</span><span class="val" id="mdCongTho"></span></div>
-      <div class="modal-line"><span>Giá chưa tính tỉ lệ</span><span class="val" id="mdGia1"></span></div>
+      <div class="modal-line"><span>GIA1</span><span class="val" id="mdGia1"></span></div>
       <div class="modal-line"><span>Tỷ lệ lợi nhuận</span><span class="val" id="mdTyLe"></span></div>
     </div>
 
@@ -927,6 +939,7 @@
       tr.innerHTML = `
         <td class="code">${rec.maPhieu}</td>
         <td class="mono">${rec.gio}</td>
+        <td>${rec.nguoiYeuCau || '—'}</td>
         <td>Vàng ${rec.loaiVang}</td>
         <td class="mono">${rec.trongLuong} chỉ</td>
         <td class="mono">${formatVND(rec.tienVang)}</td>
@@ -970,6 +983,7 @@
   function openDetailModal(rec){
     document.getElementById('mdCode').textContent = rec.maPhieu;
     document.getElementById('mdTime').textContent = rec.gio;
+    document.getElementById('mdNguoiYeuCau').textContent = rec.nguoiYeuCau || '—';
     document.getElementById('mdLoaiVang').textContent = 'Vàng ' + rec.loaiVang;
     document.getElementById('mdDonGiaVang').textContent = formatVND(rec.donGiaVang);
     document.getElementById('mdTrongLuong').textContent = rec.trongLuong + ' chỉ';
@@ -1104,6 +1118,7 @@
     box.classList.add('shine');
 
     saveHistoryRecord({
+      nguoiYeuCau: document.getElementById('nguoiYeuCau').value.trim(),
       loaiVang: loai,
       donGiaVang,
       trongLuong,
@@ -1120,6 +1135,7 @@
   }
 
   function resetAll(){
+    document.getElementById('nguoiYeuCau').value = '';
     document.getElementById('loaiVang').value = '750';
     document.getElementById('trongLuong').value = '';
     document.getElementById('giaVang750').value = '';
@@ -1157,6 +1173,7 @@
     if (e.target.value < 0) e.target.value = 0;
     markDirty();
   });
+  document.getElementById('nguoiYeuCau').addEventListener('input', markDirty);
 
   // init: 1 dòng mẫu để dễ bắt đầu
   addRow();
