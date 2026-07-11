@@ -127,6 +127,11 @@
     font-weight:bold;
   }
   .field{margin-bottom:14px;}
+  .field-inline{display:flex;align-items:flex-end;gap:8px;}
+  .field-inline input{flex:1;}
+  .field-range{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:flex-end;}
+  .field-range .subfield{display:flex;flex-direction:column;gap:6px;}
+  .field-range .subfield label{margin-bottom:0;}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
   .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
   @media (max-width:560px){
@@ -159,6 +164,29 @@
   input.invalid{
     border-color:var(--danger);
     box-shadow:0 0 0 3px rgba(178,59,46,0.12);
+  }
+  .check-btn{
+    flex:none;
+    width:40px;
+    height:40px;
+    padding:0;
+    border-radius:8px;
+    background: linear-gradient(135deg, #2e7bb0, #6fb2dc);
+    color:#fff;
+    font-size:18px;
+    font-weight:700;
+    line-height:1;
+    cursor:pointer;
+    transition:transform .1s, box-shadow .15s, filter .15s;
+  }
+  .check-btn:hover{filter:brightness(1.02);box-shadow:0 6px 18px rgba(46,155,87,0.28);}
+  .check-btn:active{transform:translateY(1px);}
+  .check-btn:disabled{
+    background:var(--hairline);
+    border-color:var(--hairline);
+    color:var(--muted);
+    box-shadow:none;
+    cursor:not-allowed;
   }
   .err-msg{
     font-size:11.5px;
@@ -567,6 +595,17 @@
 
         <div class="row2">
           <div class="field">
+            <label for="info">INFO</label>
+            <input type="text" id="info" placeholder="VD: KD,CT,KB">
+          </div>
+          <div class="field">
+            <label for="maSp">MASP</label>
+            <input type="text" id="maSp" placeholder="VD: NNU1111">
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
             <label for="loaiVang">Loại vàng</label>
             <select id="loaiVang">
               <option value="750">Vàng 750 (18K)</option>
@@ -583,12 +622,12 @@
         <div class="row2">
           <div class="field">
             <label for="giaVang750">Giá vàng 750 (đ / chỉ)</label>
-            <input type="text" inputmode="numeric" id="giaVang750" placeholder="VD: 7.500.000">
+            <input type="text" inputmode="numeric" id="giaVang750" placeholder="VD: 7.500.000" value="11100000">
             <div class="err-msg" id="err-giaVang750"></div>
           </div>
           <div class="field">
             <label for="giaVang585">Giá vàng 585 (đ / chỉ)</label>
-            <input type="text" inputmode="numeric" id="giaVang585" placeholder="VD: 5.800.000">
+            <input type="text" inputmode="numeric" id="giaVang585" placeholder="VD: 5.800.000" value="8700000">
             <div class="err-msg" id="err-giaVang585"></div>
           </div>
         </div>
@@ -657,11 +696,26 @@
         <span class="val" id="rTyLe">—</span>
       </div>
 
-      <div class="facet-divider"><span>Giá hoàn thành</span></div>
+      <div class="facet-divider"><span>Giá tham khảo</span></div>
 
       <div class="final-box" id="finalBox">
-        <div class="fl">Giá hoàn thành</div>
+        <div class="fl">Giá tham khảo</div>
         <div class="fv" id="rFinal">0 ₫</div>
+      </div>
+
+      <div class="field" id="giaBaoKhoangWrap" style="margin-top:14px;display:none;">
+        <label for="giaBaoKhoang">Giá báo khoảng</label>
+        <div class="field-range">
+          <div class="subfield">
+            <label for="giaBaoKhoangTu">Giá trị đầu</label>
+            <input type="text" id="giaBaoKhoangTu" inputmode="numeric" placeholder="VD: 100.000.000">
+          </div>
+          <div class="subfield">
+            <label for="giaBaoKhoangDen">Giá trị cuối</label>
+            <input type="text" id="giaBaoKhoangDen" inputmode="numeric" placeholder="VD: 115.000.000">
+          </div>
+          <button class="check-btn" id="saveGiaBaoKhoangBtn" type="button" title="Lưu giá báo khoảng" aria-label="Lưu giá báo khoảng">✓</button>
+        </div>
       </div>
     </div>
 
@@ -679,6 +733,8 @@
             <th>Mã phiếu</th>
             <th>Giờ</th>
             <th>Người yêu cầu</th>
+            <th>INFO</th>
+            <th>MASP</th>
             <th>Loại vàng</th>
             <th>Trọng lượng</th>
             <th>Tiền vàng</th>
@@ -686,7 +742,8 @@
             <th>Công thợ</th>
             <th>Giá chưa tính tỉ lệ</th>
             <th>Tỷ lệ</th>
-            <th>Giá hoàn thành</th>
+            <th>Giá tham khảo</th>
+            <th>Giá báo khoảng</th>
             <th></th>
           </tr>
         </thead>
@@ -708,6 +765,8 @@
 
     <div class="modal-section">
       <div class="modal-line"><span>Người yêu cầu</span><span class="val" id="mdNguoiYeuCau"></span></div>
+      <div class="modal-line"><span>INFO</span><span class="val" id="mdInfo"></span></div>
+      <div class="modal-line"><span>MASP</span><span class="val" id="mdMaSp"></span></div>
     </div>
 
     <div class="modal-section">
@@ -735,8 +794,12 @@
     </div>
 
     <div class="modal-final">
-      <div class="fl">Giá hoàn thành</div>
+      <div class="fl">Giá tham khảo</div>
       <div class="fv" id="mdFinal"></div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-line"><span>Giá báo khoảng</span><span class="val" id="mdGiaBaoKhoang"></span></div>
     </div>
   </div>
 </div>
@@ -772,9 +835,13 @@
 
   const calcBtn = document.getElementById('calcBtn');
 
-  // Sau khi tính giá thành công, khóa nút lại cho tới khi form có thay đổi
-  function markDirty(){
+  // Thay đổi ở phần 01/02/03 thì cho phép tính lại
+  function markCalcDirty(){
     calcBtn.disabled = false;
+  }
+  // Thay đổi riêng ở giá báo khoảng thì vẫn giữ nút tính giá bị khóa
+  function markQuoteDirty(){
+    calcBtn.disabled = true;
   }
   function markClean(){
     calcBtn.disabled = true;
@@ -819,15 +886,15 @@
   }
 
   // Gắn format tự động (dấu chấm ngăn cách hàng nghìn) khi người dùng gõ số tiền
-  function attachCurrencyFormatting(id){
+  function attachCurrencyFormatting(id, onInputDone = markCalcDirty){
     const el = document.getElementById(id);
     el.addEventListener('input', () => {
       const digits = el.value.replace(/\D/g, '');
       el.value = digits === '' ? '' : groupThousands(parseInt(digits, 10));
-      markDirty();
+      onInputDone();
     });
   }
-  ['giaVang750','giaVang585','congTho'].forEach(attachCurrencyFormatting);
+  ['giaVang750','giaVang585','congTho'].forEach(id => attachCurrencyFormatting(id, markCalcDirty));
 
   // Khóa ô giá vàng không tương ứng với loại vàng đang chọn
   function syncGoldPriceFields(){
@@ -844,7 +911,7 @@
   }
   document.getElementById('loaiVang').addEventListener('change', () => {
     syncGoldPriceFields();
-    markDirty();
+    markCalcDirty();
   });
 
   function stoneOptionsHTML(selected){
@@ -904,7 +971,7 @@
         const row = stoneRows.find(r => r.id === id);
         row.code = e.target.value;
         renderStoneTable();
-        markDirty();
+        markCalcDirty();
       });
     });
     stoneBody.querySelectorAll('.stone-qty').forEach(inp => {
@@ -921,7 +988,7 @@
           const unitPrice = stone ? stone.price : 0;
           amountCell.textContent = formatVND(unitPrice * (row.qty || 0));
         }
-        markDirty();
+        markCalcDirty();
       });
 
       inp.addEventListener('change', e => {
@@ -938,12 +1005,13 @@
           const unitPrice = stone ? stone.price : 0;
           amountCell.textContent = formatVND(unitPrice * row.qty);
         }
+        markCalcDirty();
       });
     });
     stoneBody.querySelectorAll('.del-btn').forEach(btn => {
       btn.addEventListener('click', e => {
         removeRow(parseInt(e.target.dataset.id));
-        markDirty();
+        markCalcDirty();
       });
     });
   }
@@ -962,6 +1030,8 @@
         <td class="code">${rec.maPhieu}</td>
         <td class="mono">${rec.gio}</td>
         <td>${rec.nguoiYeuCau || '—'}</td>
+        <td>${rec.info || '—'}</td>
+        <td>${rec.maSp || '—'}</td>
         <td>Vàng ${rec.loaiVang}</td>
         <td class="mono">${rec.trongLuong} chỉ</td>
         <td class="mono">${formatVND(rec.tienVang)}</td>
@@ -970,6 +1040,7 @@
         <td class="mono">${formatVND(rec.gia1)}</td>
         <td class="mono">${rec.tyLe}%</td>
         <td class="final">${formatVND(rec.giaHoanThanh)}</td>
+        <td>${rec.giaBaoKhoang || '—'}</td>
         <td><button class="view-btn" data-ma="${rec.maPhieu}" type="button">Xem</button></td>
       `;
       historyBody.appendChild(tr);
@@ -1006,6 +1077,8 @@
     document.getElementById('mdCode').textContent = rec.maPhieu;
     document.getElementById('mdTime').textContent = rec.gio;
     document.getElementById('mdNguoiYeuCau').textContent = rec.nguoiYeuCau || '—';
+    document.getElementById('mdInfo').textContent = rec.info || '—';
+    document.getElementById('mdMaSp').textContent = rec.maSp || '—';
     document.getElementById('mdLoaiVang').textContent = 'Vàng ' + rec.loaiVang;
     document.getElementById('mdDonGiaVang').textContent = formatVND(rec.donGiaVang);
     document.getElementById('mdTrongLuong').textContent = rec.trongLuong + ' chỉ';
@@ -1030,6 +1103,7 @@
     document.getElementById('mdGia1').textContent = formatVND(rec.gia1);
     document.getElementById('mdTyLe').textContent = rec.tyLe + '%';
     document.getElementById('mdFinal').textContent = formatVND(rec.giaHoanThanh);
+    document.getElementById('mdGiaBaoKhoang').textContent = rec.giaBaoKhoang || '—';
 
     modalOverlay.classList.add('open');
   }
@@ -1133,6 +1207,7 @@
     document.getElementById('rGia1').textContent = formatVND(gia1);
     document.getElementById('rTyLe').textContent = (tyLe*100).toFixed(0) + '%';
     document.getElementById('rFinal').textContent = formatVND(giaHoanThanh);
+    document.getElementById('giaBaoKhoangWrap').style.display = 'block';
 
     const box = document.getElementById('finalBox');
     box.classList.remove('shine');
@@ -1141,6 +1216,9 @@
 
     saveHistoryRecord({
       nguoiYeuCau: document.getElementById('nguoiYeuCau').value.trim(),
+      info: document.getElementById('info').value.trim(),
+      maSp: document.getElementById('maSp').value.trim(),
+      giaBaoKhoang: '',
       loaiVang: loai,
       donGiaVang,
       trongLuong,
@@ -1158,6 +1236,10 @@
 
   function resetAll(){
     document.getElementById('nguoiYeuCau').value = '';
+    document.getElementById('info').value = '';
+    document.getElementById('maSp').value = '';
+    document.getElementById('giaBaoKhoangTu').value = '';
+    document.getElementById('giaBaoKhoangDen').value = '';
     document.getElementById('loaiVang').value = '750';
     document.getElementById('trongLuong').value = '';
     document.getElementById('giaVang750').value = '';
@@ -1176,8 +1258,19 @@
     document.getElementById('rGia1').textContent = '0 ₫';
     document.getElementById('rTyLe').textContent = '—';
     document.getElementById('rFinal').textContent = '0 ₫';
+    document.getElementById('giaBaoKhoangWrap').style.display = 'none';
 
     markDirty();
+  }
+
+  function saveGiaBaoKhoangToLatestRecord(){
+    if (!historyRecords.length) return;
+    const giaBaoKhoangTu = document.getElementById('giaBaoKhoangTu').value.trim();
+    const giaBaoKhoangDen = document.getElementById('giaBaoKhoangDen').value.trim();
+    if (!giaBaoKhoangTu || !giaBaoKhoangDen) return;
+
+    historyRecords[0].giaBaoKhoang = `${giaBaoKhoangTu} - ${giaBaoKhoangDen}`;
+    renderHistory();
   }
 
   document.getElementById('addRowBtn').addEventListener('click', () => {
@@ -1185,7 +1278,7 @@
     const count = parseInt(countInput.value, 10) || 1;
     addRow(count);
     countInput.value = 1; // về lại mặc định sau khi thêm
-    markDirty();
+    markCalcDirty();
   });
   document.getElementById('calcBtn').addEventListener('click', calculate);
   document.getElementById('resetBtn').addEventListener('click', resetAll);
@@ -1193,9 +1286,14 @@
   // chặn nhập số âm cho ô trọng lượng (input number); các ô tiền (text) đã tự lọc chỉ giữ chữ số
   document.getElementById('trongLuong').addEventListener('input', e => {
     if (e.target.value < 0) e.target.value = 0;
-    markDirty();
+    markCalcDirty();
   });
-  document.getElementById('nguoiYeuCau').addEventListener('input', markDirty);
+  document.getElementById('nguoiYeuCau').addEventListener('input', markCalcDirty);
+  document.getElementById('info').addEventListener('input', markCalcDirty);
+  document.getElementById('maSp').addEventListener('input', markCalcDirty);
+  attachCurrencyFormatting('giaBaoKhoangTu', markQuoteDirty);
+  attachCurrencyFormatting('giaBaoKhoangDen', markQuoteDirty);
+  document.getElementById('saveGiaBaoKhoangBtn').addEventListener('click', saveGiaBaoKhoangToLatestRecord);
 
   // init: 1 dòng mẫu để dễ bắt đầu
   addRow();
