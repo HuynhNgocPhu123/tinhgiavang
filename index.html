@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Báo giá trang sức</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF6EE;
+    --surface:#FFFFFF;
+    --velvet:#FCF1DD;
+    --velvet-2:#F8E7C9;
+    --hairline:#E7DAC0;
+    --gold:#B8862B;
+    --gold-bright:#8C6222;
+    --gold-dim:#C9A227;
+    --ivory:#2B2118;
+    --muted:#8B7A63;
+    --danger:#B23B2E;
+    --radius:10px;
+    --shadow:0 2px 10px rgba(60,45,20,0.06);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(184,134,43,0.07), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(184,134,43,0.05), transparent 55%),
+      var(--bg);
+    color:var(--ivory);
+    font-family:'Work Sans', sans-serif;
+    min-height:100vh;
+    padding:32px 20px 80px;
+  }
+  .wrap{
+    padding:40px 40px 80px;
+  }
+
+  header{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:28px;
+    padding-bottom:20px;
+    border-bottom:1px solid var(--hairline);
+    flex-wrap:wrap;
+  }
+  header .brand{display:flex;align-items:baseline;gap:12px;}
+  header .mark{
+    width:10px;height:10px;
+    background:var(--gold);
+    transform:rotate(45deg);
+    display:inline-block;
+    box-shadow:0 0 12px rgba(184,134,43,0.5);
+  }
+  h1{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:34px;
+    letter-spacing:0.5px;
+    margin:0;
+    color:var(--ivory);
+  }
+  header .sub{
+    font-size:13px;
+    color:var(--muted);
+    letter-spacing:0.03em;
+  }
+  header .tag{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    color:var(--gold-bright);
+    border:1px solid var(--gold-dim);
+    padding:5px 10px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:1.5fr 1fr;
+    gap:24px;
+    align-items:start;
+  }
+  @media (max-width:860px){
+    .grid{grid-template-columns:1fr;}
+  }
+
+  .panel{
+    background:var(--surface);
+    border:1px solid var(--hairline);
+    border-radius:var(--radius);
+    padding:22px 22px 24px;
+    box-shadow:var(--shadow);
+  }
+  .panel + .panel{margin-top:20px;}
+
+  .panel h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:20px;
+    font-weight:600;
+    margin:0 0 16px;
+    color:var(--gold-bright);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .panel h2 .n{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--gold-dim);
+    border:1px solid var(--hairline);
+    padding:2px 7px;
+    border-radius:5px;
+  }
+
+  label{
+    display:block;
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:6px;
+    letter-spacing:0.02em;
+  }
+  .field{margin-bottom:14px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+  @media (max-width:560px){
+    .row2,.row3{grid-template-columns:1fr;}
+  }
+
+  input, select{
+    width:100%;
+    background:#FFFDF8;
+    border:1px solid var(--hairline);
+    color:var(--ivory);
+    padding:10px 12px;
+    border-radius:7px;
+    font-size:14px;
+    font-family:'IBM Plex Mono', monospace;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  select{font-family:'Work Sans', sans-serif;}
+  input:focus, select:focus{
+    outline:none;
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(184,134,43,0.15);
+  }
+  input:disabled{
+    background:#5e5e5e;
+    color:var(--muted);
+    cursor:not-allowed;
+    border-color:var(--hairline);
+  }
+  input.invalid{
+    border-color:var(--danger);
+    box-shadow:0 0 0 3px rgba(178,59,46,0.12);
+  }
+  .err-msg{
+    font-size:11.5px;
+    color:var(--danger);
+    margin-top:5px;
+    min-height:14px;
+  }
+
+  /* Stone table */
+  .stone-table{width:100%;border-collapse:collapse;}
+  .stone-table thead th{
+    text-align:left;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--muted);
+    padding:0 8px 10px;
+    border-bottom:1px solid var(--hairline);
+    font-weight:500;
+  }
+  .stone-table td{
+    padding:8px;
+    vertical-align:top;
+    border-bottom:1px solid rgba(184,134,43,0.15);
+  }
+  .stone-table td.amount{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13.5px;
+    padding-top:16px;
+    white-space:nowrap;
+  }
+  .stone-table td.unit-price{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--muted);
+    padding-top:16px;
+    white-space:nowrap;
+  }
+  .qty-input{width:70px;}
+  .del-btn{
+    background:none;
+    border:1px solid var(--hairline);
+    color:var(--muted);
+    width:32px;height:32px;
+    border-radius:7px;
+    cursor:pointer;
+    font-size:15px;
+    line-height:1;
+    transition:all .15s;
+  }
+  .del-btn:hover{border-color:var(--danger);color:var(--danger);background:rgba(178,59,46,0.06);}
+
+  .add-row-control{
+    display:flex;
+    gap:10px;
+    margin-top:14px;
+  }
+  .add-row-control input{
+    width:88px;
+    flex:none;
+    text-align:center;
+  }
+  .add-row-control .add-row-btn{margin-top:0;}
+
+  .add-row-btn{
+    background:transparent;
+    border:1px dashed var(--gold-dim);
+    color:var(--gold-bright);
+    padding:9px 16px;
+    border-radius:7px;
+    font-size:13px;
+    cursor:pointer;
+    width:100%;
+    transition:all .15s;
+    letter-spacing:0.02em;
+  }
+  .add-row-btn:hover{border-style:solid;background:rgba(184,134,43,0.06);}
+
+  .actions{display:flex;gap:12px;margin-top:22px;}
+  .btn{
+    flex:1;
+    padding:13px 18px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    letter-spacing:0.03em;
+    transition:transform .1s, box-shadow .15s, background .15s;
+    border:1px solid transparent;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{
+    background:linear-gradient(135deg, var(--gold-bright), var(--gold));
+    color:#FFF8EA;
+    box-shadow:0 4px 16px rgba(184,134,43,0.25);
+  }
+  .btn-primary:hover{box-shadow:0 6px 20px rgba(184,134,43,0.35);}
+  .btn-primary:disabled{
+    background:var(--hairline);
+    color:var(--muted);
+    box-shadow:none;
+    cursor:not-allowed;
+    opacity:0.75;
+  }
+  .btn-primary:disabled:hover{box-shadow:none;}
+  .btn-ghost{
+    background:transparent;
+    border-color:var(--hairline);
+    color:var(--muted);
+  }
+  .btn-ghost:hover{border-color:var(--ivory);color:var(--ivory);}
+
+  /* Result panel */
+  .result-panel{
+    position:sticky;
+    top:20px;
+    background:linear-gradient(160deg, var(--velvet), var(--velvet-2));
+    border:1px solid var(--hairline);
+    border-radius:var(--radius);
+    padding:24px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .result-panel::before{
+    content:"";
+    position:absolute;
+    top:-40px;right:-40px;
+    width:140px;height:140px;
+    background:radial-gradient(circle, rgba(184,134,43,0.16), transparent 70%);
+  }
+  .result-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px;
+    color:var(--gold-bright);
+    margin:0 0 18px;
+    letter-spacing:0.02em;
+  }
+  .result-line{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:9px 0;
+    border-bottom:1px solid rgba(43,33,24,0.08);
+    font-size:13.5px;
+  }
+  .result-line .lbl{color:var(--muted);}
+  .result-line .val{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    color:var(--ivory);
+  }
+  .result-line.profit .val{color:var(--gold-bright);}
+
+  .final-box{
+    margin-top:20px;
+    position:relative;
+    background:linear-gradient(135deg, var(--gold-dim), var(--gold) 45%, var(--gold-bright));
+    border-radius:9px;
+    padding:20px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .final-box::after{
+    content:"";
+    position:absolute;
+    top:0;left:-150%;
+    width:60%;height:100%;
+    background:linear-gradient(115deg, transparent, rgba(255,255,255,0.55), transparent);
+    transform:skewX(-20deg);
+  }
+  .final-box.shine::after{
+    animation:sweep 1.1s ease-out;
+  }
+  @keyframes sweep{
+    from{left:-150%;}
+    to{left:150%;}
+  }
+  .final-box .fl{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.16em;
+    color:#ffffff;
+    margin-bottom:6px;
+    position:relative;
+  }
+  .final-box .fv{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:26px;
+    color:#ffffff;
+    position:relative;
+  }
+
+  .stone-empty{
+    text-align:center;
+    padding:24px 0;
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  /* History panel */
+  .history-panel{margin-top:20px;}
+  .history-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:16px;
+  }
+  .history-head h2{margin:0;}
+  .clear-history-btn{
+    background:transparent;
+    border:1px solid var(--hairline);
+    color:var(--muted);
+    padding:7px 12px;
+    border-radius:7px;
+    font-size:12px;
+    cursor:pointer;
+    transition:all .15s;
+  }
+  .clear-history-btn:hover{border-color:var(--danger);color:var(--danger);}
+
+  .history-table{width:100%;border-collapse:collapse;font-size:13px;}
+  .history-table thead th{
+    text-align:left;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.07em;
+    color:var(--muted);
+    padding:0 8px 10px;
+    border-bottom:1px solid var(--hairline);
+    font-weight:500;
+    white-space:nowrap;
+  }
+  .history-table td{
+    padding:10px 8px;
+    border-bottom:1px solid rgba(184,134,43,0.15);
+    white-space:nowrap;
+  }
+  .history-table td.code{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--gold-bright);
+    font-size:12px;
+  }
+  .history-table td.mono{font-family:'IBM Plex Mono', monospace;}
+  .history-table td.final{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    color:var(--gold-bright);
+  }
+  .history-table tbody tr:hover{background:rgba(184,134,43,0.05);}
+  .history-empty{
+    text-align:center;
+    padding:22px 0;
+    color:var(--muted);
+    font-size:13px;
+  }
+  .history-scroll{overflow-x:auto;}
+  .view-btn{
+    background:transparent;
+    border:1px solid var(--gold-dim);
+    color:var(--gold-bright);
+    padding:5px 11px;
+    border-radius:6px;
+    font-size:12px;
+    cursor:pointer;
+    transition:all .15s;
+  }
+  .view-btn:hover{background:rgba(184,134,43,0.08);border-style:solid;}
+
+  /* Detail modal */
+  .modal-overlay{
+    position:fixed;inset:0;
+    background:rgba(10,8,6,0.72);
+    backdrop-filter:blur(2px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+    padding:20px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal-box{
+    background:linear-gradient(160deg, var(--surface), var(--velvet));
+    border:1px solid var(--hairline);
+    border-radius:12px;
+    max-width:560px;
+    width:100%;
+    max-height:86vh;
+    overflow-y:auto;
+    padding:26px 26px 24px;
+    position:relative;
+    box-shadow:0 12px 40px rgba(43,33,24,0.18);
+  }
+  .modal-close{
+    position:absolute;
+    top:16px;right:16px;
+    width:32px;height:32px;
+    border-radius:8px;
+    border:1px solid var(--hairline);
+    background:transparent;
+    color:var(--muted);
+    cursor:pointer;
+    font-size:15px;
+  }
+  .modal-close:hover{color:var(--ivory);border-color:var(--ivory);}
+  .modal-head{
+    margin-bottom:4px;
+  }
+  .modal-head .code{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--gold-bright);
+    font-size:13px;
+    letter-spacing:0.02em;
+  }
+  .modal-head h3{
+    font-family:'Cormorant Garamond', serif;
+    font-size:24px;
+    margin:4px 0 2px;
+    color:var(--ivory);
+  }
+  .modal-head .time{
+    font-size:12px;color:var(--muted);
+  }
+  .modal-section{margin-top:18px;}
+  .modal-section .st{
+    font-size:11px;text-transform:uppercase;letter-spacing:0.1em;
+    color:var(--muted);margin-bottom:8px;
+  }
+  .modal-line{
+    display:flex;justify-content:space-between;
+    font-size:13.5px;padding:6px 0;
+    border-bottom:1px solid rgba(43,33,24,0.08);
+  }
+  .modal-line .val{font-family:'IBM Plex Mono', monospace;}
+  .modal-stone-table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px;}
+  .modal-stone-table th{
+    text-align:left;font-size:10.5px;text-transform:uppercase;
+    letter-spacing:0.06em;color:var(--muted);padding:0 6px 8px;font-weight:500;
+  }
+  .modal-stone-table td{
+    padding:7px 6px;border-bottom:1px solid rgba(184,134,43,0.15);
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .modal-final{
+    margin-top:18px;
+    background:linear-gradient(135deg, var(--gold-dim), var(--gold) 45%, var(--gold-bright));
+    border-radius:9px;
+    padding:16px;
+    text-align:center;
+  }
+  .modal-final .fl{
+    font-size:10.5px;text-transform:uppercase;letter-spacing:0.14em;
+    color:#3a2c0c;margin-bottom:5px;
+  }
+  .modal-final .fv{
+    font-family:'IBM Plex Mono', monospace;font-weight:600;
+    font-size:22px;color:#1a1409;
+  }
+
+  .facet-divider{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:18px 0 4px;
+  }
+  .facet-divider span{
+    font-size:10px;color:var(--gold-dim);
+    text-transform:uppercase;letter-spacing:0.1em;
+  }
+  .facet-divider::before,.facet-divider::after{
+    content:"";
+    flex:1;height:1px;
+    background:var(--hairline);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .final-box.shine::after{animation:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <span class="mark"></span>
+      <div>
+        <h1>Báo giá trang sức</h1>
+        <div class="sub">Công cụ tính giá nội bộ — vàng, đá quý &amp; công thợ</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <!-- LEFT COLUMN -->
+    <div>
+      <div class="panel">
+        <h2><span class="n">01</span> Thông tin vàng</h2>
+
+        <div class="row2">
+          <div class="field">
+            <label for="loaiVang">Loại vàng</label>
+            <select id="loaiVang">
+              <option value="750">Vàng 750 (18K)</option>
+              <option value="585">Vàng 585 (14K)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="trongLuong">Trọng lượng (chỉ)</label>
+            <input type="number" id="trongLuong" placeholder="VD: 5.5" step="0.01" min="0">
+            <div class="err-msg" id="err-trongLuong"></div>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="giaVang750">Giá vàng 750 (đ / chỉ)</label>
+            <input type="text" inputmode="numeric" id="giaVang750" placeholder="VD: 7.500.000">
+            <div class="err-msg" id="err-giaVang750"></div>
+          </div>
+          <div class="field">
+            <label for="giaVang585">Giá vàng 585 (đ / chỉ)</label>
+            <input type="text" inputmode="numeric" id="giaVang585" placeholder="VD: 5.800.000">
+            <div class="err-msg" id="err-giaVang585"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2><span class="n">02</span> Danh sách đá</h2>
+
+        <table class="stone-table">
+          <thead>
+            <tr>
+              <th style="width:38%">Mã đá</th>
+              <th style="width:20%">Giá / viên</th>
+              <th style="width:15%">SL</th>
+              <th style="width:20%">Thành tiền</th>
+              <th style="width:7%"></th>
+            </tr>
+          </thead>
+          <tbody id="stoneBody"></tbody>
+        </table>
+        <div id="stoneEmpty" class="stone-empty">Chưa có loại đá nào — bấm "Thêm dòng" để bắt đầu.</div>
+
+        <div class="add-row-control">
+          <input type="number" id="addRowCount" min="1" step="1" value="1" title="Số dòng cần thêm">
+          <button class="add-row-btn" id="addRowBtn" type="button">+ Thêm dòng</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2><span class="n">03</span> Công thợ</h2>
+        <div class="field" style="margin-bottom:0;">
+          <label for="congTho">Công thợ (đ)</label>
+          <input type="text" inputmode="numeric" id="congTho" placeholder="0" >
+          <div class="err-msg" id="err-congTho"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="calcBtn" type="button">Tính giá</button>
+        <button class="btn btn-ghost" id="resetBtn" type="button">Làm mới</button>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="result-panel">
+      <div class="result-title">Kết quả báo giá</div>
+
+      <div class="result-line">
+        <span class="lbl">Tiền vàng</span>
+        <span class="val" id="rVang">0 ₫</span>
+      </div>
+      <div class="result-line">
+        <span class="lbl">Tổng tiền đá</span>
+        <span class="val" id="rDa">0 ₫</span>
+      </div>
+      <div class="result-line">
+        <span class="lbl">Công thợ</span>
+        <span class="val" id="rCong">0 ₫</span>
+      </div>
+      <div class="result-line">
+        <span class="lbl">Giá chưa tính tỉ lệ</span>
+        <span class="val" id="rGia1">0 ₫</span>
+      </div>
+      <div class="result-line profit">
+        <span class="lbl">Tỷ lệ lợi nhuận</span>
+        <span class="val" id="rTyLe">—</span>
+      </div>
+
+      <div class="facet-divider"><span>Giá hoàn thành</span></div>
+
+      <div class="final-box" id="finalBox">
+        <div class="fl">Giá hoàn thành</div>
+        <div class="fv" id="rFinal">0 ₫</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="panel history-panel">
+    <div class="history-head">
+      <h2><span class="n">04</span> Lịch sử báo giá (phiên này)</h2>
+      <button class="clear-history-btn" id="clearHistoryBtn" type="button">Xóa lịch sử</button>
+    </div>
+    <div class="history-scroll">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Mã phiếu</th>
+            <th>Giờ</th>
+            <th>Loại vàng</th>
+            <th>Trọng lượng</th>
+            <th>Tiền vàng</th>
+            <th>Tiền đá</th>
+            <th>Công thợ</th>
+            <th>Giá chưa tính tỉ lệ</th>
+            <th>Tỷ lệ</th>
+            <th>Giá hoàn thành</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+    <div id="historyEmpty" class="history-empty">Chưa có báo giá nào — bấm "Tính giá" để lưu dòng đầu tiên.</div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modalCloseBtn" type="button">✕</button>
+    <div class="modal-head">
+      <div class="code" id="mdCode"></div>
+      <h3>Chi tiết báo giá</h3>
+      <div class="time" id="mdTime"></div>
+    </div>
+
+    <div class="modal-section">
+      <div class="st">Vàng</div>
+      <div class="modal-line"><span>Loại vàng</span><span class="val" id="mdLoaiVang"></span></div>
+      <div class="modal-line"><span>Đơn giá / chỉ</span><span class="val" id="mdDonGiaVang"></span></div>
+      <div class="modal-line"><span>Trọng lượng</span><span class="val" id="mdTrongLuong"></span></div>
+      <div class="modal-line"><span>Tiền vàng</span><span class="val" id="mdTienVang"></span></div>
+    </div>
+
+    <div class="modal-section">
+      <div class="st">Đá</div>
+      <table class="modal-stone-table">
+        <thead><tr><th>Mã đá</th><th>Đơn giá</th><th>SL</th><th>Thành tiền</th></tr></thead>
+        <tbody id="mdStoneBody"></tbody>
+      </table>
+      <div class="modal-line" style="margin-top:4px;"><span>Tổng tiền đá</span><span class="val" id="mdTongTienDa"></span></div>
+    </div>
+
+    <div class="modal-section">
+      <div class="st">Công &amp; lợi nhuận</div>
+      <div class="modal-line"><span>Công thợ</span><span class="val" id="mdCongTho"></span></div>
+      <div class="modal-line"><span>Giá chưa tính tỉ lệ</span><span class="val" id="mdGia1"></span></div>
+      <div class="modal-line"><span>Tỷ lệ lợi nhuận</span><span class="val" id="mdTyLe"></span></div>
+    </div>
+
+    <div class="modal-final">
+      <div class="fl">Giá hoàn thành</div>
+      <div class="fv" id="mdFinal"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---------- Dữ liệu bảng giá đá (hardcode) ----------
+  const STONE_PRICES = {
+    "RD080":  {size:"0.80 mm", price:60000},
+    "RD090":  {size:"0.90 mm", price:80000},
+    "RD100":  {size:"1.00 mm", price:120000},
+    "RD100X": {size:"1.00 mm", price:150000},
+    "RD110":  {size:"1.10 mm", price:140000},
+    "RD110X": {size:"1.10 mm", price:150000},
+    "RD120":  {size:"1.20 mm", price:180000},
+    "RD120M": {size:"1.20 mm", price:235000},
+    "RD130":  {size:"1.30 mm", price:200000},
+    "RD130X": {size:"1.30 mm", price:260000},
+    "RD140":  {size:"1.40 mm", price:230000},
+    "RD140X": {size:"1.40 mm", price:300000},
+    "RD150":  {size:"1.50 mm", price:260000},
+    "RD150X": {size:"1.50 mm", price:340000},
+    "RD160":  {size:"1.60 mm", price:320000},
+    "RD170":  {size:"1.70 mm", price:380000},
+    "RD180":  {size:"1.80 mm", price:450000},
+    "RD180X": {size:"1.80 mm", price:600000},
+    "RD190":  {size:"1.90 mm", price:500000},
+    "RD200":  {size:"2.00 mm", price:600000},
+    "RD200X": {size:"2.00 mm", price:900000},
+  };
+
+  let stoneRows = [];   // {id, code, qty}
+  let rowIdSeq = 1;
+
+  const calcBtn = document.getElementById('calcBtn');
+
+  // Sau khi tính giá thành công, khóa nút lại cho tới khi form có thay đổi
+  function markDirty(){
+    calcBtn.disabled = false;
+  }
+  function markClean(){
+    calcBtn.disabled = true;
+  }
+
+  let historyRecords = []; // lưu tạm trong bộ nhớ, mất khi F5
+  let historySeq = 1;
+
+  function todayStr(){
+    const d = new Date();
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth()+1).padStart(2,'0');
+    const dd = String(d.getDate()).padStart(2,'0');
+    return `${yyyy}${mm}${dd}`;
+  }
+
+  function nextMaPhieu(){
+    const code = `BG-${todayStr()}-${String(historySeq).padStart(3,'0')}`;
+    historySeq++;
+    return code;
+  }
+
+  const stoneBody   = document.getElementById('stoneBody');
+  const stoneEmpty  = document.getElementById('stoneEmpty');
+
+  function groupThousands(numAbs){
+    return numAbs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  function formatVND(n){
+    if (isNaN(n) || n === null) n = 0;
+    n = Math.round(n);
+    const sign = n < 0 ? '-' : '';
+    return sign + groupThousands(Math.abs(n)) + ' ₫';
+  }
+
+  // Lấy giá trị số thực từ 1 input đã được format kiểu "7.500.000"
+  function getRawNumber(id){
+    const el = document.getElementById(id);
+    const digits = el.value.replace(/\D/g, '');
+    return digits === '' ? NaN : parseInt(digits, 10);
+  }
+
+  // Gắn format tự động (dấu chấm ngăn cách hàng nghìn) khi người dùng gõ số tiền
+  function attachCurrencyFormatting(id){
+    const el = document.getElementById(id);
+    el.addEventListener('input', () => {
+      const digits = el.value.replace(/\D/g, '');
+      el.value = digits === '' ? '' : groupThousands(parseInt(digits, 10));
+      markDirty();
+    });
+  }
+  ['giaVang750','giaVang585','congTho'].forEach(attachCurrencyFormatting);
+
+  // Khóa ô giá vàng không tương ứng với loại vàng đang chọn
+  function syncGoldPriceFields(){
+    const loai = document.getElementById('loaiVang').value;
+    const gv750 = document.getElementById('giaVang750');
+    const gv585 = document.getElementById('giaVang585');
+
+    gv750.disabled = (loai !== '750');
+    gv585.disabled = (loai !== '585');
+
+    // ô bị khóa thì không giữ lỗi hiển thị lại
+    if (gv750.disabled) showError('giaVang750','');
+    if (gv585.disabled) showError('giaVang585','');
+  }
+  document.getElementById('loaiVang').addEventListener('change', () => {
+    syncGoldPriceFields();
+    markDirty();
+  });
+
+  function stoneOptionsHTML(selected){
+    let html = '<option value="">— Chọn mã đá —</option>';
+    for (const code in STONE_PRICES){
+      const s = STONE_PRICES[code];
+      const sel = (code === selected) ? 'selected' : '';
+      html += `<option value="${code}" ${sel}>${code} — ${s.size} — ${formatVND(s.price)}</option>`;
+    }
+    return html;
+  }
+
+  function addRow(count){
+    count = parseInt(count, 10);
+    if (isNaN(count) || count < 1) count = 1;
+    if (count > 50) count = 50; // giới hạn hợp lý, tránh nhập nhầm số quá lớn
+    for (let i = 0; i < count; i++){
+      stoneRows.push({id: rowIdSeq++, code: '', qty: 1});
+    }
+    renderStoneTable();
+  }
+
+  function removeRow(id){
+    stoneRows = stoneRows.filter(r => r.id !== id);
+    renderStoneTable();
+  }
+
+  function renderStoneTable(){
+    stoneBody.innerHTML = '';
+    stoneEmpty.style.display = stoneRows.length === 0 ? 'block' : 'none';
+
+    stoneRows.forEach(row => {
+      const tr = document.createElement('tr');
+      const stone = STONE_PRICES[row.code];
+      const unitPrice = stone ? stone.price : 0;
+      const amount = unitPrice * (row.qty || 0);
+
+      tr.innerHTML = `
+        <td>
+          <select data-id="${row.id}" class="stone-select">${stoneOptionsHTML(row.code)}</select>
+        </td>
+        <td class="unit-price">${stone ? formatVND(unitPrice) : '—'}</td>
+        <td>
+          <input type="number" class="qty-input stone-qty" data-id="${row.id}" min="1" step="1" value="${row.qty}">
+          <div class="err-msg" data-qty-err="${row.id}"></div>
+        </td>
+        <td class="amount">${formatVND(amount)}</td>
+        <td><button class="del-btn" data-id="${row.id}" title="Xóa dòng">✕</button></td>
+      `;
+      stoneBody.appendChild(tr);
+    });
+
+    // bind events
+    stoneBody.querySelectorAll('.stone-select').forEach(sel => {
+      sel.addEventListener('change', e => {
+        const id = parseInt(e.target.dataset.id);
+        const row = stoneRows.find(r => r.id === id);
+        row.code = e.target.value;
+        renderStoneTable();
+        markDirty();
+      });
+    });
+    stoneBody.querySelectorAll('.stone-qty').forEach(inp => {
+      inp.addEventListener('input', e => {
+        const id = parseInt(e.target.dataset.id);
+        const row = stoneRows.find(r => r.id === id);
+        const v = parseFloat(e.target.value);
+        row.qty = isNaN(v) ? 0 : v;
+        renderStoneTable();
+        markDirty();
+      });
+    });
+    stoneBody.querySelectorAll('.del-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        removeRow(parseInt(e.target.dataset.id));
+        markDirty();
+      });
+    });
+  }
+
+  // ---------- Lịch sử báo giá ----------
+  const historyBody  = document.getElementById('historyBody');
+  const historyEmpty = document.getElementById('historyEmpty');
+
+  function renderHistory(){
+    historyBody.innerHTML = '';
+    historyEmpty.style.display = historyRecords.length === 0 ? 'block' : 'none';
+
+    historyRecords.forEach(rec => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="code">${rec.maPhieu}</td>
+        <td class="mono">${rec.gio}</td>
+        <td>Vàng ${rec.loaiVang}</td>
+        <td class="mono">${rec.trongLuong} chỉ</td>
+        <td class="mono">${formatVND(rec.tienVang)}</td>
+        <td class="mono">${formatVND(rec.tongTienDa)}</td>
+        <td class="mono">${formatVND(rec.congTho)}</td>
+        <td class="mono">${formatVND(rec.gia1)}</td>
+        <td class="mono">${rec.tyLe}%</td>
+        <td class="final">${formatVND(rec.giaHoanThanh)}</td>
+        <td><button class="view-btn" data-ma="${rec.maPhieu}" type="button">Xem</button></td>
+      `;
+      historyBody.appendChild(tr);
+    });
+
+    historyBody.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const rec = historyRecords.find(r => r.maPhieu === e.target.dataset.ma);
+        if (rec) openDetailModal(rec);
+      });
+    });
+  }
+
+  function saveHistoryRecord(data){
+    const now = new Date();
+    const gio = now.toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+    historyRecords.unshift({
+      maPhieu: nextMaPhieu(),
+      gio,
+      ...data
+    });
+    renderHistory();
+  }
+
+  document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+    historyRecords = [];
+    renderHistory();
+  });
+
+  // ---------- Modal chi tiết báo giá ----------
+  const modalOverlay = document.getElementById('modalOverlay');
+
+  function openDetailModal(rec){
+    document.getElementById('mdCode').textContent = rec.maPhieu;
+    document.getElementById('mdTime').textContent = rec.gio;
+    document.getElementById('mdLoaiVang').textContent = 'Vàng ' + rec.loaiVang;
+    document.getElementById('mdDonGiaVang').textContent = formatVND(rec.donGiaVang);
+    document.getElementById('mdTrongLuong').textContent = rec.trongLuong + ' chỉ';
+    document.getElementById('mdTienVang').textContent = formatVND(rec.tienVang);
+
+    const stoneBody = document.getElementById('mdStoneBody');
+    if (rec.stoneDetails && rec.stoneDetails.length){
+      stoneBody.innerHTML = rec.stoneDetails.map(s => `
+        <tr>
+          <td style="font-family:'Work Sans',sans-serif;">${s.code}</td>
+          <td>${formatVND(s.unitPrice)}</td>
+          <td>${s.qty}</td>
+          <td>${formatVND(s.amount)}</td>
+        </tr>
+      `).join('');
+    } else {
+      stoneBody.innerHTML = `<tr><td colspan="4" style="font-family:'Work Sans',sans-serif;color:var(--muted);">Không có đá</td></tr>`;
+    }
+    document.getElementById('mdTongTienDa').textContent = formatVND(rec.tongTienDa);
+
+    document.getElementById('mdCongTho').textContent = formatVND(rec.congTho);
+    document.getElementById('mdGia1').textContent = formatVND(rec.gia1);
+    document.getElementById('mdTyLe').textContent = rec.tyLe + '%';
+    document.getElementById('mdFinal').textContent = formatVND(rec.giaHoanThanh);
+
+    modalOverlay.classList.add('open');
+  }
+
+  function closeDetailModal(){
+    modalOverlay.classList.remove('open');
+  }
+
+  document.getElementById('modalCloseBtn').addEventListener('click', closeDetailModal);
+  modalOverlay.addEventListener('click', e => {
+    if (e.target === modalOverlay) closeDetailModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeDetailModal();
+  });
+
+  // ---------- Validation helpers ----------
+  function showError(fieldId, msg){
+    const el = document.getElementById('err-' + fieldId);
+    const input = document.getElementById(fieldId);
+    if (el) el.textContent = msg || '';
+    if (input) input.classList.toggle('invalid', !!msg);
+  }
+
+  function validateAll(){
+    let ok = true;
+    const trongLuong = parseFloat(document.getElementById('trongLuong').value);
+    const giaVang750 = getRawNumber('giaVang750');
+    const giaVang585 = getRawNumber('giaVang585');
+    const congTho = getRawNumber('congTho');
+    const loai = document.getElementById('loaiVang').value;
+
+    showError('trongLuong','');
+    showError('giaVang750','');
+    showError('giaVang585','');
+    showError('congTho','');
+
+    if (isNaN(trongLuong) || trongLuong <= 0){
+      showError('trongLuong', 'Nhập trọng lượng lớn hơn 0'); ok = false;
+    }
+
+    if (loai === '750'){
+      if (isNaN(giaVang750) || giaVang750 < 0){ showError('giaVang750','Nhập giá vàng hợp lệ'); ok = false; }
+    } else {
+      if (isNaN(giaVang585) || giaVang585 < 0){ showError('giaVang585','Nhập giá vàng hợp lệ'); ok = false; }
+    }
+
+    if (isNaN(congTho) || congTho < 0){
+      showError('congTho', 'Công thợ không được âm'); ok = false;
+    }
+
+    // stone rows: must have a code chosen, qty > 0
+    stoneRows.forEach(row => {
+      const errEl = document.querySelector(`[data-qty-err="${row.id}"]`);
+      if (errEl) errEl.textContent = '';
+      if (row.code && (!row.qty || row.qty <= 0)){
+        if (errEl) errEl.textContent = 'SL > 0';
+        ok = false;
+      }
+    });
+
+    return ok;
+  }
+
+  // ---------- Tính giá ----------
+  function calculate(){
+    if (!validateAll()) return;
+
+    const loai = document.getElementById('loaiVang').value;
+    const trongLuong = parseFloat(document.getElementById('trongLuong').value) || 0;
+    const giaVang750 = getRawNumber('giaVang750') || 0;
+    const giaVang585 = getRawNumber('giaVang585') || 0;
+    const congTho = getRawNumber('congTho') || 0;
+
+    const donGiaVang = (loai === '750') ? giaVang750 : giaVang585;
+    const tienVang = donGiaVang * trongLuong;
+
+    let tongTienDa = 0;
+    const stoneDetails = [];
+    stoneRows.forEach(row => {
+      const stone = STONE_PRICES[row.code];
+      if (stone && row.qty > 0){
+        const amount = stone.price * row.qty;
+        tongTienDa += amount;
+        stoneDetails.push({code: row.code, unitPrice: stone.price, qty: row.qty, amount});
+      }
+    });
+
+    const gia1 = tienVang + tongTienDa + congTho;
+
+    let tyLe;
+    if (gia1 > 50000000) tyLe = 0.15;
+    else if (gia1 >= 20000000) tyLe = 0.20;
+    else tyLe = 0.30;
+
+    const giaHoanThanh = gia1 + (gia1 * tyLe);
+
+    document.getElementById('rVang').textContent = formatVND(tienVang);
+    document.getElementById('rDa').textContent = formatVND(tongTienDa);
+    document.getElementById('rCong').textContent = formatVND(congTho);
+    document.getElementById('rGia1').textContent = formatVND(gia1);
+    document.getElementById('rTyLe').textContent = (tyLe*100).toFixed(0) + '%';
+    document.getElementById('rFinal').textContent = formatVND(giaHoanThanh);
+
+    const box = document.getElementById('finalBox');
+    box.classList.remove('shine');
+    void box.offsetWidth; // restart animation
+    box.classList.add('shine');
+
+    saveHistoryRecord({
+      loaiVang: loai,
+      donGiaVang,
+      trongLuong,
+      tienVang,
+      tongTienDa,
+      stoneDetails,
+      congTho,
+      gia1,
+      tyLe: (tyLe*100).toFixed(0),
+      giaHoanThanh
+    });
+
+    markClean();
+  }
+
+  function resetAll(){
+    document.getElementById('loaiVang').value = '750';
+    document.getElementById('trongLuong').value = '';
+    document.getElementById('giaVang750').value = '';
+    document.getElementById('giaVang585').value = '';
+    document.getElementById('congTho').value = '0';
+    syncGoldPriceFields();
+    stoneRows = [];
+    rowIdSeq = 1;
+    renderStoneTable();
+
+    ['trongLuong','giaVang750','giaVang585','congTho'].forEach(id => showError(id, ''));
+
+    document.getElementById('rVang').textContent = '0 ₫';
+    document.getElementById('rDa').textContent = '0 ₫';
+    document.getElementById('rCong').textContent = '0 ₫';
+    document.getElementById('rGia1').textContent = '0 ₫';
+    document.getElementById('rTyLe').textContent = '—';
+    document.getElementById('rFinal').textContent = '0 ₫';
+
+    markDirty();
+  }
+
+  document.getElementById('addRowBtn').addEventListener('click', () => {
+    const countInput = document.getElementById('addRowCount');
+    const count = parseInt(countInput.value, 10) || 1;
+    addRow(count);
+    countInput.value = 1; // về lại mặc định sau khi thêm
+    markDirty();
+  });
+  document.getElementById('calcBtn').addEventListener('click', calculate);
+  document.getElementById('resetBtn').addEventListener('click', resetAll);
+
+  // chặn nhập số âm cho ô trọng lượng (input number); các ô tiền (text) đã tự lọc chỉ giữ chữ số
+  document.getElementById('trongLuong').addEventListener('input', e => {
+    if (e.target.value < 0) e.target.value = 0;
+    markDirty();
+  });
+
+  // init: 1 dòng mẫu để dễ bắt đầu
+  addRow();
+  renderStoneTable();
+  renderHistory();
+  syncGoldPriceFields();
+</script>
+</body>
+</html>
