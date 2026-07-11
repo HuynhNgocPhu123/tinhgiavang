@@ -911,10 +911,33 @@
       inp.addEventListener('input', e => {
         const id = parseInt(e.target.dataset.id);
         const row = stoneRows.find(r => r.id === id);
-        const v = parseFloat(e.target.value);
-        row.qty = isNaN(v) ? 0 : v;
-        renderStoneTable();
+        const rawValue = e.target.value.trim();
+        const qty = rawValue === '' ? 0 : parseInt(rawValue, 10);
+        row.qty = isNaN(qty) || qty < 0 ? 0 : qty;
+
+        const amountCell = e.target.closest('tr')?.querySelector('.amount');
+        if (amountCell) {
+          const stone = STONE_PRICES[row.code];
+          const unitPrice = stone ? stone.price : 0;
+          amountCell.textContent = formatVND(unitPrice * (row.qty || 0));
+        }
         markDirty();
+      });
+
+      inp.addEventListener('change', e => {
+        const id = parseInt(e.target.dataset.id);
+        const row = stoneRows.find(r => r.id === id);
+        const rawValue = e.target.value.trim();
+        const qty = rawValue === '' ? 1 : parseInt(rawValue, 10);
+        row.qty = isNaN(qty) || qty < 1 ? 1 : qty;
+        e.target.value = row.qty;
+
+        const amountCell = e.target.closest('tr')?.querySelector('.amount');
+        if (amountCell) {
+          const stone = STONE_PRICES[row.code];
+          const unitPrice = stone ? stone.price : 0;
+          amountCell.textContent = formatVND(unitPrice * row.qty);
+        }
       });
     });
     stoneBody.querySelectorAll('.del-btn').forEach(btn => {
