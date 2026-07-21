@@ -394,8 +394,15 @@
     align-items:center;
     justify-content:space-between;
     margin-bottom:16px;
+    gap:12px;
+    flex-wrap:wrap;
   }
   .history-head h2{margin:0;}
+  .history-actions{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
   .clear-history-btn{
     background:transparent;
     border:1px solid var(--hairline);
@@ -407,6 +414,17 @@
     transition:all .15s;
   }
   .clear-history-btn:hover{border-color:var(--danger);color:var(--danger);}
+  .export-history-btn{
+    background:transparent;
+    border:1px solid var(--hairline);
+    color:var(--gold-bright);
+    padding:7px 12px;
+    border-radius:7px;
+    font-size:12px;
+    cursor:pointer;
+    transition:all .15s;
+  }
+  .export-history-btn:hover{border-color:var(--gold);color:var(--gold-bright);background:rgba(46,123,176,0.06);}
 
   .history-table{width:100%;border-collapse:collapse;font-size:13px;}
   .history-table thead th{
@@ -725,7 +743,10 @@
   <div class="panel history-panel">
     <div class="history-head">
       <h2><span class="n">04</span> Lịch sử báo giá (phiên này)</h2>
-      <button class="clear-history-btn" id="clearHistoryBtn" type="button">Xóa lịch sử</button>
+      <div class="history-actions">
+        <button class="export-history-btn" id="exportHistoryBtn" type="button">Xuất Excel</button>
+        <button class="clear-history-btn" id="clearHistoryBtn" type="button">Xóa lịch sử</button>
+      </div>
     </div>
     <div class="history-scroll">
       <table class="history-table">
@@ -805,6 +826,7 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 <script>
   // ---------- Dữ liệu bảng giá đá (hardcode) ----------
   const STONE_PRICES = {
@@ -1077,10 +1099,46 @@
     renderHistory();
   }
 
+  function exportHistoryToExcel(){
+    if (typeof XLSX === 'undefined') {
+      alert('Không tải được thư viện Excel. Vui lòng thử lại sau.');
+      return;
+    }
+
+    if (!historyRecords.length) {
+      alert('Chưa có lịch sử báo giá để xuất Excel.');
+      return;
+    }
+
+    const rows = historyRecords.map((rec, index) => ({
+      STT: index + 1,
+      'Mã phiếu': rec.maPhieu,
+      Giờ: rec.gio,
+      'Người yêu cầu': rec.nguoiYeuCau || '',
+      INFO: rec.info || '',
+      MASP: rec.maSp || '',
+      'Loại vàng': `Vàng ${rec.loaiVang}`,
+      'Trọng lượng': rec.trongLuong,
+      'Tiền vàng (VNĐ)': rec.tienVang,
+      'Tiền đá (VNĐ)': rec.tongTienDa,
+      'Công thợ (VNĐ)': rec.congTho,
+      'Giá chưa tính tỉ lệ (VNĐ)': rec.gia1,
+      'Tỷ lệ %': rec.tyLe,
+      'Giá tham khảo': rec.giaHoanThanh,
+      'Giá báo khoảng': rec.giaBaoKhoang || ''
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(rows);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'LichSuBaoGia');
+    XLSX.writeFile(workbook, `lich_su_bao_gia_${todayStr()}.xlsx`);
+  }
+
   document.getElementById('clearHistoryBtn').addEventListener('click', () => {
     historyRecords = [];
     renderHistory();
   });
+  document.getElementById('exportHistoryBtn').addEventListener('click', exportHistoryToExcel);
 
   // ---------- Modal chi tiết báo giá ----------
   const modalOverlay = document.getElementById('modalOverlay');
