@@ -930,9 +930,8 @@
   function stoneOptionsHTML(selected){
     let html = '<option value="">— Chọn mã đá —</option>';
     for (const code in STONE_PRICES){
-      const s = STONE_PRICES[code];
       const sel = (code === selected) ? 'selected' : '';
-      html += `<option value="${code}" ${sel}>${code} — ${s.size} — ${formatVND(s.price)}</option>`;
+      html += `<option value="${code}" ${sel}>${code}</option>`;
     }
     return html;
   }
